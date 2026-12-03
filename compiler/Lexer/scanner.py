@@ -50,7 +50,7 @@ lexer = re.Scanner([
     (r"<=", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_LESS_THAN_EQ)),
     (r">=", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_GREATER_THAN_EQ)),
     (r"\+=", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_ADDITION_ASSIGNMENT)),
-    (r"-=", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_SUBSTRACTIONAL_ASSIGNMENT)),
+    (r"-=", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_SUBTRACTIONAL_ASSIGNMENT)),
     (r"\*=", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_MULTIPLICATIONAL_ASSIGNMENT)),
     (r"/=", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_DIVISIONAL_ASSIGNMENT)),
     (r"\+\+", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.OP_INCREMENT)),
@@ -107,13 +107,13 @@ lexer = re.Scanner([
     (r"\bsizeof\b", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.KW_SIZEOF)),
     
     # litral values
+    (r"0b[01]+", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.BINARY_LITERAL)),
+    (r"0x[0-9a-fA-F]+", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.HEXADECIMAL_LITERAL)),
+    
     (r"\d+\.\d+", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.FLOAT_LITERAL)),
     (r"\d+", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.INTEGER_LITERAL)),
     (r"'[^']'", lambda s, t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.CHARACTER_LITERAL)),
     (r'"[^"\\]*"' or r"'.*?'", lambda s, t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.STRING_LITERAL)),
-
-    (r"0b[01]+", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.HEXADECIMAL_LITERAL)),
-    (r"0x[0-9a-fA-F]+", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.BINARY_LITERAL)),
     
     # idents
     (r"[a-zA-Z_][a-zA-Z0-9_]*", lambda s,t: handler.handle_token(scanner=s, lexeme=t, token=TokenType.IDENTIFIER)),

@@ -37,70 +37,58 @@ class CoreParser():
             self.error("Unexpected token found")
 
     def parse_type(self, dt_tk: Token):
-        line = self.peek().line
-        col = self.peek().col
-        
         match dt_tk.token:
-            case TokenType.DT_BOOL: return Bool(line, col)
-            case TokenType.DT_BYTE: return Byte(line, col)
-            case TokenType.DT_CHAR: return Char(line, col)
-            case TokenType.DT_FLOAT: return Float(line, col)
-            case TokenType.DT_INT: return Int(line, col)
-            case TokenType.DT_NONE: return NoneType(line, col)
-            case TokenType.DT_PTR: return Ptr(line, col)
+            case TokenType.DT_BOOL: return Bool(self.peek().line, self.peek().col)
+            case TokenType.DT_BYTE: return Byte(self.peek().line, self.peek().col)
+            case TokenType.DT_CHAR: return Char(self.peek().line, self.peek().col)
+            case TokenType.DT_FLOAT: return Float(self.peek().line, self.peek().col)
+            case TokenType.DT_INT: return Int(self.peek().line, self.peek().col)
+            case TokenType.DT_NONE: return NoneType(self.peek().line, self.peek().col)
+            case TokenType.DT_PTR: return Ptr(self.peek().line, self.peek().col)
             case _: return False
 
     def parse_literal(self, dt_tk: Token, value):
-        line = self.peek().line
-        col = self.peek().col
-        
         match dt_tk.token:
-            case TokenType.INTEGER_LITERAL: return IntegerLiteral(line, col, value)
-            case TokenType.FLOAT_LITERAL: return FloatLiteral(line, col, value)
-            case TokenType.BINARY_LITERAL: return BinaryLiteral(line, col, value)
-            case TokenType.STRING_LITERAL: return StringLiteral(line, col, value)
-            case TokenType.CHARACTER_LITERAL: return CharLiteral(line, col, value)
-            case TokenType.HEXADECIMAL_LITERAL: return HexadecimalLiteral(line, col, value)
+            case TokenType.INTEGER_LITERAL: return IntegerLiteral(self.peek().line, self.peek().col, value)
+            case TokenType.FLOAT_LITERAL: return FloatLiteral(self.peek().line, self.peek().col, value)
+            case TokenType.BINARY_LITERAL: return BinaryLiteral(self.peek().line, self.peek().col, value)
+            case TokenType.STRING_LITERAL: return StringLiteral(self.peek().line, self.peek().col, value)
+            case TokenType.CHARACTER_LITERAL: return CharLiteral(self.peek().line, self.peek().col, value)
+            case TokenType.HEXADECIMAL_LITERAL: return HexadecimalLiteral(self.peek().line, self.peek().col, value)
             case _: return False
 
     def parse_operators(self, dt_tk: Token):
-        line = self.peek().line
-        col = self.peek().col
-        
         match dt_tk.token:
-            case TokenType.OP_ADDITION: return Addition(line, col)
-            case TokenType.OP_SUBTRACTION: return Substraction(line, col)
-            case TokenType.OP_MULTIPLICATION: return Multiplication(line, col)
-            case TokenType.OP_DIVISION: return Division(line, col)
-            case TokenType.OP_EQUAL_TO: return EqualTo(line, col)
-            case TokenType.OP_LESS_THAN: return LessThan(line, col)
-            case TokenType.OP_LESS_THAN_EQ: return LessThanEq(line, col)
-            case TokenType.OP_GREATER_THAN: return GreaterThan(line, col)
-            case TokenType.OP_GREATER_THAN_EQ: return GreaterThanEq(line, col)
-            case TokenType.KW_BITWISE_AND: return BitAnd(line, col)
-            case TokenType.KW_BITWISE_OR: return BitOr(line, col)
-            case TokenType.KW_BITWISE_XOR: return BitXor(line, col)
-            case TokenType.KW_BITWISE_NAND: return BitNand(line, col)
-            case TokenType.KW_BITWISE_SHIFT_LEFT: return ShiftLeft(line, col)
-            case TokenType.KW_BITWISE_SHIFT_RIGHT: return ShiftRight(line, col)
-            case TokenType.OP_INCREMENT: return IncrementalAssignment(line, col)
-            case TokenType.OP_DECREMENT: return DecrementalAssignment(line, col)
-            case TokenType.OP_ADDITION_ASSIGNMENT: return AdditionalAssignment(line, col)
-            case TokenType.OP_SUBTRACTIONAL_ASSIGNMENT: return SubtractionalAssignment(line, col)
-            case TokenType.OP_MULTIPLICATIONAL_ASSIGNMENT: return MultiplicationalAssignment(line, col)
-            case TokenType.OP_DIVISIONAL_ASSIGNMENT: return DivisionalAssignment(line, col)
+            case TokenType.OP_ADDITION: return Addition(self.peek().line, self.peek().col)
+            case TokenType.OP_SUBTRACTION: return Substraction(self.peek().line, self.peek().col)
+            case TokenType.OP_MULTIPLICATION: return Multiplication(self.peek().line, self.peek().col)
+            case TokenType.OP_DIVISION: return Division(self.peek().line, self.peek().col)
+            case TokenType.OP_EQUAL_TO: return EqualTo(self.peek().line, self.peek().col)
+            case TokenType.OP_LESS_THAN: return LessThan(self.peek().line, self.peek().col)
+            case TokenType.OP_LESS_THAN_EQ: return LessThanEq(self.peek().line, self.peek().col)
+            case TokenType.OP_GREATER_THAN: return GreaterThan(self.peek().line, self.peek().col)
+            case TokenType.OP_GREATER_THAN_EQ: return GreaterThanEq(self.peek().line, self.peek().col)
+            case TokenType.KW_BITWISE_AND: return BitAnd(self.peek().line, self.peek().col)
+            case TokenType.KW_BITWISE_OR: return BitOr(self.peek().line, self.peek().col)
+            case TokenType.KW_BITWISE_XOR: return BitXor(self.peek().line, self.peek().col)
+            case TokenType.KW_BITWISE_NAND: return BitNand(self.peek().line, self.peek().col)
+            case TokenType.KW_BITWISE_SHIFT_LEFT: return ShiftLeft(self.peek().line, self.peek().col)
+            case TokenType.KW_BITWISE_SHIFT_RIGHT: return ShiftRight(self.peek().line, self.peek().col)
+            case TokenType.OP_INCREMENT: return IncrementalAssignment(self.peek().line, self.peek().col)
+            case TokenType.OP_DECREMENT: return DecrementalAssignment(self.peek().line, self.peek().col)
+            case TokenType.OP_ADDITION_ASSIGNMENT: return AdditionalAssignment(self.peek().line, self.peek().col)
+            case TokenType.OP_SUBTRACTIONAL_ASSIGNMENT: return SubtractionalAssignment(self.peek().line, self.peek().col)
+            case TokenType.OP_MULTIPLICATIONAL_ASSIGNMENT: return MultiplicationalAssignment(self.peek().line, self.peek().col)
+            case TokenType.OP_DIVISIONAL_ASSIGNMENT: return DivisionalAssignment(self.peek().line, self.peek().col)
             case _: return False
 
     def parse_modifier(self):
-        line = self.peek().line
-        col = self.peek().col
-        
         match self.peek().token:
-            case TokenType.VM_ALLOC: return Alloc(line, col)
-            case TokenType.VM_ATOMIC: return Atomic(line, col)
-            case TokenType.VM_CONST: return Const(line, col)
-            case TokenType.VM_UNSIGNED: return Unsigned(line, col)
-            case TokenType.VM_VOLATILE: return Volatile(line, col)
+            case TokenType.VM_ALLOC: return Alloc(self.peek().line, self.peek().col)
+            case TokenType.VM_ATOMIC: return Atomic(self.peek().line, self.peek().col)
+            case TokenType.VM_CONST: return Const(self.peek().line, self.peek().col)
+            case TokenType.VM_UNSIGNED: return Unsigned(self.peek().line, self.peek().col)
+            case TokenType.VM_VOLATILE: return Volatile(self.peek().line, self.peek().col)
             case _: return False
             
     def get_gravity(self, token: Token) -> int:
