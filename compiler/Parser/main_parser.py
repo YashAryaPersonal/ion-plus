@@ -58,7 +58,7 @@ class Parser(CoreParser):
             if self.match(*expression_starters):
                 match self.peek().token:
                     case TokenType.OP_SUBTRACTION:
-                        if self.parse_literal(dt_tk=self.peek(1), checkout=True, value=0) and isinstance(self.parse_literal(dt_tk=self.peek(1), value=0), IntegerLiteral):
+                        if self.parse_literal(dt_tk=self.peek(1), value=0) != False and isinstance(self.parse_literal(dt_tk=self.peek(1), value=0), IntegerLiteral):
                             self.consume()
                             output_ast = self.parse_literal(self.peek(), -int(self.consume().lexeme))
                             
@@ -83,7 +83,6 @@ class Parser(CoreParser):
     def parse_vardec(self, modifier=False):
         modifiers: list[Modifier] = []
         if modifier:
-            
             while self.match(
                 TokenType.VM_ALLOC,
                 TokenType.VM_ATOMIC, 
@@ -91,9 +90,10 @@ class Parser(CoreParser):
                 TokenType.VM_UNSIGNED, 
                 TokenType.VM_VOLATILE
             ):
-                modifiers.append(self.parse_modifier(self.consume()))
+                modifiers.append(self.parse_modifier())
+                self.consume()
                 
-        if self.parse_type(self.peek(), checkout=True) != False:
+        if self.parse_type(self.peek()) != False:
             
             var_line, var_col = self.peek().line, self.peek().col
             var_type = self.parse_type(self.consume())
@@ -140,8 +140,7 @@ class Parser(CoreParser):
             
             # catch all (untouch)
             elif self.match(TokenType.NEWLINE, TokenType.SOF): 
-                if self.consume().token == TokenType.NEWLINE:
-                    print("Newline Found..")
+                if self.consume().token == TokenType.NEWLINE: pass
                 else:
                     print("Parsing Started...(SOF Found)")
             else:

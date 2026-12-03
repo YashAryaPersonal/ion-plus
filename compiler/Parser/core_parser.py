@@ -36,7 +36,7 @@ class CoreParser():
         else:
             self.error("Unexpected token found")
 
-    def parse_type(self, dt_tk: Token, checkout=False):
+    def parse_type(self, dt_tk: Token):
         line = self.peek().line
         col = self.peek().col
         
@@ -48,22 +48,22 @@ class CoreParser():
             case TokenType.DT_INT: return Int(line, col)
             case TokenType.DT_NONE: return NoneType(line, col)
             case TokenType.DT_PTR: return Ptr(line, col)
-            case _: return False if checkout else self.error("Unexpected Type Found")
+            case _: return False
 
-    def parse_literal(self, dt_tk: Token, value, checkout=False):
+    def parse_literal(self, dt_tk: Token, value):
         line = self.peek().line
         col = self.peek().col
         
         match dt_tk.token:
-            case TokenType.INTEGER_LITERAL: return True if checkout else IntegerLiteral(line, col, value)
-            case TokenType.FLOAT_LITERAL: return True if checkout else FloatLiteral(line, col, value)
-            case TokenType.BINARY_LITERAL: return True if checkout else BinaryLiteral(line, col, value)
-            case TokenType.STRING_LITERAL: return True if checkout else StringLiteral(line, col, value)
-            case TokenType.CHARACTER_LITERAL: return True if checkout else CharLiteral(line, col, value)
-            case TokenType.HEXADECIMAL_LITERAL: return True if checkout else HexadecimalLiteral(line, col, value)
-            case _: return False if checkout else self.error("Unexpected Literal Found")
+            case TokenType.INTEGER_LITERAL: return IntegerLiteral(line, col, value)
+            case TokenType.FLOAT_LITERAL: return FloatLiteral(line, col, value)
+            case TokenType.BINARY_LITERAL: return BinaryLiteral(line, col, value)
+            case TokenType.STRING_LITERAL: return StringLiteral(line, col, value)
+            case TokenType.CHARACTER_LITERAL: return CharLiteral(line, col, value)
+            case TokenType.HEXADECIMAL_LITERAL: return HexadecimalLiteral(line, col, value)
+            case _: return False
 
-    def parse_operators(self, dt_tk: Token, checkout=False):
+    def parse_operators(self, dt_tk: Token):
         line = self.peek().line
         col = self.peek().col
         
@@ -89,9 +89,9 @@ class CoreParser():
             case TokenType.OP_SUBTRACTIONAL_ASSIGNMENT: return SubtractionalAssignment(line, col)
             case TokenType.OP_MULTIPLICATIONAL_ASSIGNMENT: return MultiplicationalAssignment(line, col)
             case TokenType.OP_DIVISIONAL_ASSIGNMENT: return DivisionalAssignment(line, col)
-            case _: return False if checkout else self.error("Unexpected Operator Found")
+            case _: return False
 
-    def parse_modifier(self, checkout=False):
+    def parse_modifier(self):
         line = self.peek().line
         col = self.peek().col
         
@@ -101,7 +101,7 @@ class CoreParser():
             case TokenType.VM_CONST: return Const(line, col)
             case TokenType.VM_UNSIGNED: return Unsigned(line, col)
             case TokenType.VM_VOLATILE: return Volatile(line, col)
-            case _: return False if checkout else self.error("Unexpected Modifier Found")
+            case _: return False
             
     def get_gravity(self, token: Token) -> int:
         match token.token:
