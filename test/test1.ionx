@@ -1,1 +1,1 @@
-const volatile int x = 10
+const volatile int x = 56565 + 409093 * 98979 + 0b101010110101010101111101100101
