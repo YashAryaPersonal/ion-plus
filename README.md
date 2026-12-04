@@ -9,8 +9,7 @@ Ion+ is a small compiler-style project written in Python. The focus is on the fr
 ### Created by: ***Yash Arya***
 
 Website: [ion-plus-preview.onrender.com](https://ion-plus-preview.onrender.com/)  
-GitHub: [ion-plus](https://github.com/YashAryaPersonal/ion-plus)  
-Discord: [Yash](https://discord.com/users/1551194367627239545)
+GitHub: [ion-plus](https://github.com/YashAryaPersonal/ion-plus)
 
 ---
 
