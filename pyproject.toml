@@ -22,3 +22,8 @@ dependencies = ["typer"]
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["cli*", "compiler*"]
+
+[tool.pytest]
+testpaths = [
+    "tests",
+]

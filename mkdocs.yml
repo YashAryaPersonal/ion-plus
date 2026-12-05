@@ -1,0 +1,12 @@
+site_name: ION+ Documentation
+site_description: Official documentation for the ION+ programming language and compiler.
+repo_url: https://github.com/YashAryaPersonal/ion-plus
+
+nav:
+  - Home: index.md
+  - Language Guide:
+      - Types & Memory: language/types-memory.md
+      - Bitwise Operators: language/operators.md
+
+theme:
+  name: readthedocs
